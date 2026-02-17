@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upwards Foundation - Dues Payment Portal</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            animation: fadeIn 1s ease-in;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .tab-button {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 1rem 2rem;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-button.active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        /* Main content */
+        main {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.8s ease-out;
+            margin-bottom: 2rem; /* Space before footer */
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h2 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .tab-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Forms */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        /* Buttons */
+        .pay-button, .register-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .pay-button:hover, .register-button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            .tab-button {
+                margin: 0.5rem 0;
+            }
+            main {
+                padding: 1rem;
+            }
+            footer {
+                padding: 1rem;
+            }
+        }
+        .logo {
+    width: 100px; /* Adjust size as needed */
+    height: auto;
+    margin-bottom: 1rem;
+}
+    </style>
+</head>
+<body>
+    <header>
+<img src="logo.png" alt="Upwards Foundation Logo" class="logo">
+    <h1>Upwards Foundation</h1>
+    <p>Dues Payment Portal</p>
+    </header>
+    
+    <nav>
+        <button class="tab-button active" data-tab="dues">Dues Payment</button>
+        <button class="tab-button" data-tab="donation">Donation</button>
+        <button class="tab-button" data-tab="registration">Registration</button>
+    </nav>
+    
+    <main>
+        <section id="dues" class="tab-content active">
+            <h2>Pay Your Dues</h2>
+            <p>Securely pay your membership dues using mobile payment.</p>
+            <form id="dues-form">
+                <label for="dues-name">Full Name:</label>
+                <input type="text" id="dues-name" required>
+                
+                <label for="dues-email">Email:</label>
+                <input type="email" id="dues-email" required>
+                
+                <label for="dues-amount">Amount (GHS):</label>
+                <input type="number" id="dues-amount" value="10" readonly> <!-- Fixed amount; change if needed -->
+                
+                <button type="submit" class="pay-button">Pay Dues</button>
+            </form>
+        </section>
+        
+        <section id="donation" class="tab-content">
+            <h2>Make a Donation</h2>
+            <p>Support Upwards Foundation with a generous donation.</p>
+            <form id="donation-form">
+                <label for="donation-name">Full Name:</label>
+                <input type="text" id="donation-name" required>
+                
+                <label for="donation-email">Email:</label>
+                <input type="email" id="donation-email" required>
+                
+                <label for="donation-amount">Amount (GHS):</label>
+                <input type="number" id="donation-amount" min="1" required>
+                
+                <button type="submit" class="pay-button">Donate Now</button>
+            </form>
+        </section>
+        
+        <section id="registration" class="tab-content">
+            <h2>Register as a New Member</h2>
+            <p>Join Upwards Foundation by filling out our registration form.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc6CLbmxeO74CH0-Na0N1j9W7bbG9fLYCORPY0aM2epKShuOA/viewform?usp=header" target="_blank" class="register-button">Register Now</a>
+        </section>
+    </main>
+    
+    <footer>
+        <p><strong>Email:</strong> upwardsfoundation@gmail.com</p>
+        <p><strong>Location:</strong> Winneba and Takoradi</p>
+        <p><strong>Contact:</strong> 0544667931 for more information</p>
+    </footer>
+    
+    <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    button.classList.add('active');
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Mobile payment integration for Dues Payment
+            document.getElementById('dues-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                initiateMobilePayment();
+            });
+            
+            // Mobile payment integration for Donation
+            document.getElementById('donation-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                initiateMobilePayment();
+            });
+            
+            // Function to copy number to clipboard and dial USSD
+            function initiateMobilePayment() {
+                const phoneNumber = '0547710039';
+                const ussdCode = '*170#';
+                
+                // Copy phone number to clipboard
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(phoneNumber).then(() => {
+                        alert('Phone number copied to clipboard: ' + phoneNumber + '. Now dialing ' + ussdCode + ' to complete payment.');
+                        // Dial USSD code
+                        window.location.href = 'tel:' + ussdCode;
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                        alert('Unable to copy phone number. Please manually copy: ' + phoneNumber + ' and dial ' + ussdCode);
+                        window.location.href = 'tel:' + ussdCode;
+                    });
+                } else {
+                    // Fallback for older browsers
+                    alert('Please manually copy this number: ' + phoneNumber + ' and dial ' + ussdCode + ' to complete payment.');
+                    window.location.href = 'tel:' + ussdCode;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
